@@ -1,0 +1,39 @@
+@model Student
+
+@{
+    ViewData["Title"] = "Thông tin sinh viên";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <h1 class="h2 mb-4">Thông tin sinh viên</h1>
+
+            @if (ViewBag.ConfirmationMessage != null)
+            {
+                <div class="alert alert-success" role="status">
+                    @ViewBag.ConfirmationMessage
+                </div>
+            }
+
+            <div class="card">
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Họ và tên</dt>
+                        <dd class="col-sm-8">@Model.FullName</dd>
+
+                        <dt class="col-sm-4">Địa chỉ</dt>
+                        <dd class="col-sm-8">@Model.Address</dd>
+
+                        <dt class="col-sm-4">Trường đại học</dt>
+                        <dd class="col-sm-8">@Model.University</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <a asp-controller="Student" asp-action="Index" class="btn btn-outline-secondary mt-3">
+                Quay lại danh sách
+            </a>
+        </div>
+    </div>
+</div>
